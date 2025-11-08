@@ -1,0 +1,142 @@
+.timeSlotSelector {
+  width: 100%;
+  background: white;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+
+  h2 {
+    font-size: 1.125rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+}
+
+.slotsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dateGroup {
+  width: 100%;
+}
+
+.dateHeader {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--text-secondary);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 0.5rem;
+}
+
+.slot {
+  padding: 0.625rem 0.875rem;
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  background: var(--background);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  position: relative;
+
+  &:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: var(--background-alt);
+  }
+
+  &.unavailable {
+    text-decoration: line-through;
+    background: var(--background-alt);
+  }
+
+  &.selected {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: white;
+    box-shadow: var(--shadow-sm);
+  }
+}
+
+.capacity {
+  font-size: 0.6875rem;
+  opacity: 0.8;
+  font-weight: 500;
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: var(--text);
+  background: var(--background-alt);
+  border-radius: var(--radius-md);
+  
+  p {
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    color: var(--text-secondary);
+  }
+
+  button {
+    padding: 0.75rem 1.5rem;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: white;
+    border-radius: var(--radius);
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+  }
+}
+
+.error {
+  color: var(--error);
+  background: var(--error-light);
+  border: 2px solid var(--error);
+}
+
+@media (max-width: 768px) {
+  .timeSlotSelector {
+    padding: 1.5rem;
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  .slots {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .slot {
+    padding: 0.875rem 1rem;
+    font-size: 0.875rem;
+  }
+}

@@ -1,0 +1,138 @@
+.tabsLayout {
+  width: 100%;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.375rem;
+  margin-bottom: 1.25rem;
+  background: white;
+  padding: 0.375rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 0.625rem 1.25rem;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  position: relative;
+  flex: 1;
+  min-width: 100px;
+  text-align: center;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 80%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    border-radius: 2px;
+    transition: transform 0.3s ease;
+  }
+
+  &.active {
+    color: var(--primary);
+    background: var(--primary-light);
+
+    &::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+  }
+
+  &.completed {
+    color: var(--text);
+    opacity: 0.8;
+  }
+
+  &:hover:not(.active) {
+    color: var(--text);
+    background: var(--background-alt);
+  }
+}
+
+.tabContent {
+  min-height: 300px;
+}
+
+.listLayout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.listItem {
+  width: 100%;
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.splitLayout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.splitLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.splitItem {
+  width: 100%;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.simpleLayout {
+  width: 100%;
+  animation: fadeIn 0.4s ease-out;
+}
+
+@media (min-width: 768px) {
+  .splitLayout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .tabs {
+    flex-direction: column;
+    padding: 0.75rem;
+  }
+
+  .tab {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    text-align: left;
+    border-left: 3px solid transparent;
+    border-radius: var(--radius-sm);
+
+    &::after {
+      display: none;
+    }
+
+    &.active {
+      border-left-color: var(--primary);
+      background: var(--primary-light);
+    }
+  }
+}
