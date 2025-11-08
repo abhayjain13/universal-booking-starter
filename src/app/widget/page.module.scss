@@ -2,7 +2,7 @@
   min-height: 100vh;
   color: var(--text);
   padding: 1.5rem;
-  background: var(--background-alt);
+  background: var(--background);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
@@ -15,7 +15,7 @@
   padding: 4rem 3rem;
   font-size: 1.25rem;
   color: var(--text-secondary);
-  background: white;
+  background: var(--background);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow);
   

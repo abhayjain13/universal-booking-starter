@@ -2,7 +2,7 @@
   min-height: 100vh;
   color: var(--text);
   padding: 1.5rem 0;
-  background: var(--background-alt);
+  background: var(--background);
 }
 
 .container {
@@ -14,7 +14,7 @@
 .header {
   margin-bottom: 1.5rem;
   text-align: center;
-  background: white;
+  background: var(--background);
   padding: 1.25rem 1.5rem;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow);
@@ -60,7 +60,7 @@
   padding: 4rem 3rem;
   font-size: 1.25rem;
   color: var(--text-secondary);
-  background: white;
+  background: var(--background);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
   

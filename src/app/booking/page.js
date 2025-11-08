@@ -60,19 +60,23 @@ export default async function BookingPage({ searchParams }) {
     return `#${[r, g, b].map((x) => x.toString(16).padStart(2, '0')).join('')}`;
   };
 
-  // Generate theme colors from primary
-  const primary = config.branding.theme.primary;
+  // Extract branding colors from config
+  const primary = config.branding?.theme?.primary || '#6E56CF';
+  const background = config.branding?.theme?.background || '#ffffff';
+  const text = config.branding?.theme?.text || '#111827';
+  
   const primaryRgb = hexToRgb(primary);
   const primaryHover = adjustColor(primary, -20);
   const primaryLight = primaryRgb 
     ? `rgba(${primaryRgb.r}, ${primaryRgb.g}, ${primaryRgb.b}, 0.1)`
     : 'rgba(139, 154, 142, 0.1)';
   const accent = createAccent(primary);
-  const background = config.branding.theme.background;
+  
+  // Calculate background-alt: use a slightly lighter/darker version of the background
   const backgroundAlt = background === '#ffffff' || background === '#FFFFFF' 
     ? '#faf9f7' 
     : adjustColor(background, 5);
-  const text = config.branding.theme.text;
+  
   const textRgb = hexToRgb(text);
   const textSecondary = textRgb
     ? `rgba(${textRgb.r}, ${textRgb.g}, ${textRgb.b}, 0.65)`
@@ -84,7 +88,7 @@ export default async function BookingPage({ searchParams }) {
     ? `rgba(${primaryRgb.r}, ${primaryRgb.g}, ${primaryRgb.b}, 0.08)`
     : 'rgba(139, 154, 142, 0.08)';
 
-  // Inject comprehensive theme CSS variables
+  // Inject comprehensive theme CSS variables from branding config
   const themeStyle = {
     '--primary': primary,
     '--primary-hover': primaryHover,
